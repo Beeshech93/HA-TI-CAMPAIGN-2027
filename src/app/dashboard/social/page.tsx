@@ -1,0 +1,30 @@
+import Link from "next/link";
+import { ArrowLeft, CalendarDays, CheckCircle2, Clock3, FileImage, Instagram, MessageSquare, Plus, Send, Sparkles, Youtube } from "lucide-react";
+
+const queue = [
+  { title: "Communiqué institutionnel", channel: "Facebook · Kreyòl", date: "Aujourd'hui · 14:30", status: "En attente d'approbation", tone: "amber" },
+  { title: "Vidéo de présentation", channel: "Instagram · Français", date: "Demain · 10:00", status: "Prêt à programmer", tone: "blue" },
+  { title: "Information publique", channel: "YouTube · Kreyòl", date: "03 décembre · 16:00", status: "Brouillon", tone: "slate" },
+];
+const statusTone: Record<string,string> = { amber: "border-amber-400/20 bg-amber-400/10 text-amber-300", blue: "border-blue-400/20 bg-blue-400/10 text-blue-300", slate: "border-white/10 bg-white/5 text-slate-400" };
+
+export default function SocialDashboard() {
+  return (
+    <main className="min-h-screen bg-[#07111f] text-slate-100">
+      <header className="border-b border-white/10 bg-[#0b1728]"><div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5"><Link href="/" className="flex items-center gap-2 text-sm text-slate-400 hover:text-white"><ArrowLeft size={16}/> Accueil</Link><span className="text-sm font-semibold tracking-wide">HAÏTI CAMPAIGN <span className="text-blue-400">2027</span></span><span className="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-xs text-emerald-300">Aperçu de l'interface</span></div></header>
+      <section className="mx-auto max-w-7xl px-6 py-10">
+        <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end"><div><p className="text-xs font-semibold uppercase tracking-[.22em] text-blue-400">Communication centrale</p><h1 className="mt-3 text-3xl font-semibold tracking-tight text-white md:text-4xl">Social Media Center</h1><p className="mt-3 max-w-2xl text-sm leading-6 text-slate-400">Gérez les contenus officiels, les validations et le calendrier éditorial depuis un seul espace.</p></div><button className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-500 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-600"><Plus size={17}/> Créer un contenu</button></div>
+        <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[{label:"Contenus préparés",value:"12",icon:FileImage},{label:"À approuver",value:"04",icon:Clock3},{label:"Programmés",value:"08",icon:CalendarDays},{label:"Publiés ce mois",value:"00",icon:Send}].map(({label,value,icon:Icon})=><div key={label} className="rounded-2xl border border-white/10 bg-[#0d1b2d] p-5"><div className="flex items-center justify-between"><span className="text-sm text-slate-400">{label}</span><Icon size={18} className="text-blue-400"/></div><p className="mt-4 text-3xl font-semibold text-white">{value}</p></div>)}
+        </div>
+        <div className="mt-8 grid gap-6 lg:grid-cols-[1.5fr_1fr]">
+          <section className="rounded-2xl border border-white/10 bg-[#0d1b2d] p-6"><div className="flex items-center justify-between"><div><h2 className="font-semibold text-white">File éditoriale</h2><p className="mt-1 text-xs text-slate-500">Contenus et prochaines étapes</p></div><button className="text-sm text-blue-400">Voir tout</button></div><div className="mt-5 space-y-3">{queue.map(item=><div key={item.title} className="rounded-xl border border-white/10 bg-[#0a1626] p-4"><div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start"><div><h3 className="text-sm font-medium text-white">{item.title}</h3><p className="mt-1 text-xs text-slate-500">{item.channel} · {item.date}</p></div><span className={`w-fit rounded-full border px-3 py-1 text-[11px] ${statusTone[item.tone]}`}>{item.status}</span></div></div>)}</div></section>
+          <aside className="space-y-6">
+            <div className="rounded-2xl border border-blue-400/20 bg-blue-500/5 p-6"><div className="flex items-center gap-2 text-blue-300"><Sparkles size={18}/><h2 className="font-semibold">Assistant de contenu IA</h2></div><p className="mt-3 text-sm leading-6 text-slate-400">Aide à la rédaction, à la correction et à la traduction entre kreyòl et français. Chaque contenu reste soumis à validation humaine.</p><button className="mt-5 w-full rounded-xl border border-blue-400/30 px-4 py-3 text-sm font-medium text-blue-300">Configurer l'assistant</button></div>
+            <div className="rounded-2xl border border-white/10 bg-[#0d1b2d] p-6"><h2 className="font-semibold text-white">Comptes sociaux</h2><p className="mt-1 text-xs text-slate-500">État des connexions autorisées</p><div className="mt-5 space-y-4"><div className="flex items-center justify-between"><span className="flex items-center gap-3 text-sm"><span className="grid h-8 w-8 place-items-center rounded-lg bg-white/5"><MessageSquare size={16}/></span>Facebook</span><span className="text-xs text-slate-500">Non connecté</span></div><div className="flex items-center justify-between"><span className="flex items-center gap-3 text-sm"><span className="grid h-8 w-8 place-items-center rounded-lg bg-white/5"><Instagram size={16}/></span>Instagram</span><span className="text-xs text-slate-500">Non connecté</span></div><div className="flex items-center justify-between"><span className="flex items-center gap-3 text-sm"><span className="grid h-8 w-8 place-items-center rounded-lg bg-white/5"><Youtube size={16}/></span>YouTube</span><span className="text-xs text-slate-500">Non connecté</span></div></div><div className="mt-5 flex items-start gap-2 rounded-lg bg-amber-400/5 p-3 text-xs leading-5 text-amber-200/80"><CheckCircle2 size={15} className="mt-0.5 shrink-0"/> Aucune publication externe ne sera effectuée tant que les comptes et autorisations ne seront pas configurés.</div></div>
+          </aside>
+        </div>
+      </section>
+    </main>
+  );
+}
